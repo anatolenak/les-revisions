@@ -1,7 +1,7 @@
 {
- "version": "0.1.7",
+ "version": "0.1.8",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : écran de démarrage, personnages manga et cours d'anglais !",
+ "news": "Les cours sont maintenant rangés par public : 6e, CM1 et Pour tous.",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
@@ -104,23 +104,30 @@
  ],
  "sections": [
   {
-   "id": "school",
+   "id": "s6e",
    "icon": "🎒",
-   "name": "Niveau scolaire",
-   "sub": "6e et CM1",
+   "name": "6e",
+   "sub": "Histoire et anglais",
    "levels": [
-    "6e",
+    "6e"
+   ]
+  },
+  {
+   "id": "scm1",
+   "icon": "✏️",
+   "name": "CM1",
+   "sub": "Mathématiques",
+   "levels": [
     "cm1"
    ]
   },
   {
-   "id": "lang",
+   "id": "stous",
    "icon": "🌏",
-   "name": "Langues",
-   "sub": "Anglais et khmer",
+   "name": "Pour tous",
+   "sub": "Langue khmer, à tout âge",
    "levels": [
-    "anglais",
-    "khmer"
+    "tous"
    ]
   }
  ],
@@ -129,7 +136,7 @@
    "id": "6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire"
+   "sub": "Histoire et anglais"
   },
   {
    "id": "cm1",
@@ -138,16 +145,10 @@
    "sub": "Mathématiques"
   },
   {
-   "id": "anglais",
-   "icon": "🇬🇧",
-   "name": "Anglais",
-   "sub": "Leçons et vocabulaire"
-  },
-  {
-   "id": "khmer",
-   "icon": "🇰🇭",
-   "name": "Langue khmer",
-   "sub": "ភាសាខ្មែរ"
+   "id": "tous",
+   "icon": "🌏",
+   "name": "Pour tous",
+   "sub": "Langue khmer"
   }
  ],
  "subjects": [
@@ -213,6 +214,45 @@
    ]
   },
   {
+   "id": "anglais",
+   "level": "6e",
+   "icon": "🇬🇧",
+   "name": "Anglais",
+   "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
+   "files": [
+    "anglais.json"
+   ],
+   "lessons": "anglais.json",
+   "typedHint": "Écris ta réponse (en anglais si on te le demande)",
+   "categories": [
+    {
+     "id": "bedroom",
+     "icon": "🛏️",
+     "name": "La chambre de Julie"
+    },
+    {
+     "id": "hobbies",
+     "icon": "🎨",
+     "name": "Les loisirs"
+    },
+    {
+     "id": "present",
+     "icon": "⏱️",
+     "name": "Le présent simple"
+    },
+    {
+     "id": "routine",
+     "icon": "🌅",
+     "name": "Les routines"
+    },
+    {
+     "id": "thanksgiving",
+     "icon": "🦃",
+     "name": "Thanksgiving"
+    }
+   ]
+  },
+  {
    "id": "maths",
    "level": "cm1",
    "icon": "➗",
@@ -262,47 +302,8 @@
    ]
   },
   {
-   "id": "anglais",
-   "level": "anglais",
-   "icon": "🇬🇧",
-   "name": "Anglais",
-   "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
-   "files": [
-    "anglais.json"
-   ],
-   "lessons": "anglais.json",
-   "typedHint": "Écris ta réponse (en anglais si on te le demande)",
-   "categories": [
-    {
-     "id": "bedroom",
-     "icon": "🛏️",
-     "name": "La chambre de Julie"
-    },
-    {
-     "id": "hobbies",
-     "icon": "🎨",
-     "name": "Les loisirs"
-    },
-    {
-     "id": "present",
-     "icon": "⏱️",
-     "name": "Le présent simple"
-    },
-    {
-     "id": "routine",
-     "icon": "🌅",
-     "name": "Les routines"
-    },
-    {
-     "id": "thanksgiving",
-     "icon": "🦃",
-     "name": "Thanksgiving"
-    }
-   ]
-  },
-  {
    "id": "khmer",
-   "level": "khmer",
+   "level": "tous",
    "icon": "ក",
    "name": "Alphabet et chiffres",
    "desc": "Consonnes, voyelles, chiffres, écriture au doigt et règles",
