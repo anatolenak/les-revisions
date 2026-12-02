@@ -1,7 +1,7 @@
 {
- "version": "0.1.8",
+ "version": "0.1.14",
  "name": "Les révisions d'Anatole",
- "news": "Les cours sont maintenant rangés par public : 6e, CM1 et Pour tous.",
+ "news": "Barre du haut cliquable (cours, solde, série), 6 nouveaux personnages à mériter, professeur en bulle de BD.",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
@@ -12,7 +12,7 @@
   "cols": 3,
   "rows": 2,
   "zoom": 1.08,
-  "height": 104,
+  "height": 60,
   "shiftY": 0,
   "states": {
    "think": [
@@ -174,6 +174,7 @@
     "hist-2.json"
    ],
    "lessons": "hist.json",
+   "decor": "egypte",
    "typedHint": "Écris ta réponse, avec les accents",
    "categories": [
     {
@@ -223,6 +224,7 @@
     "anglais.json"
    ],
    "lessons": "anglais.json",
+   "decor": "anglais",
    "typedHint": "Écris ta réponse (en anglais si on te le demande)",
    "categories": [
     {
@@ -262,6 +264,7 @@
     "maths.json",
     "maths-2.json"
    ],
+   "decor": "maths",
    "typedHint": "Écris ta réponse",
    "categories": [
     {
@@ -304,42 +307,96 @@
   {
    "id": "khmer",
    "level": "tous",
-   "icon": "ក",
-   "name": "Alphabet et chiffres",
-   "desc": "Consonnes, voyelles, chiffres, écriture au doigt et règles",
+   "icon": "🇰🇭",
+   "name": "Lire le khmer",
+   "desc": "Consonnes, voyelles, mots et chiffres, pas à pas",
    "files": [
-    "khmer.json",
-    "khmer-2.json",
-    "khmer-chiffres.json",
-    "khmer-trace.json"
+    "khmer.json"
    ],
-   "dashboard": "khmer.json",
+   "lessons": "khmer.json",
+   "table": "khmer.json",
+   "decor": "khmer",
    "typedHint": "Écris simplement, sans accents (ex : kha)",
    "categories": [
     {
-     "id": "consonnes",
+     "id": "u01",
+     "icon": "🧭",
+     "name": "Comment lire le khmer ?"
+    },
+    {
+     "id": "u02",
      "icon": "🔤",
-     "name": "Consonnes"
+     "name": "Premières consonnes"
     },
     {
-     "id": "voyelles",
+     "id": "u03",
      "icon": "🅰️",
-     "name": "Voyelles"
+     "name": "Premières voyelles"
     },
     {
-     "id": "chiffres",
+     "id": "u04",
+     "icon": "📖",
+     "name": "Lire des mots (1)"
+    },
+    {
+     "id": "u05",
+     "icon": "🔤",
+     "name": "Consonnes : groupe 2"
+    },
+    {
+     "id": "u06",
+     "icon": "↔️",
+     "name": "Voyelles : េ ែ ោ"
+    },
+    {
+     "id": "u07",
+     "icon": "📖",
+     "name": "Lire des mots (2)"
+    },
+    {
+     "id": "u08",
+     "icon": "🔤",
+     "name": "Consonnes : groupe 3"
+    },
+    {
+     "id": "u09",
+     "icon": "🔤",
+     "name": "Consonnes : groupe 4"
+    },
+    {
+     "id": "u10",
+     "icon": "🔤",
+     "name": "Consonnes : groupe 5"
+    },
+    {
+     "id": "u11",
+     "icon": "🔤",
+     "name": "Consonnes : groupe 6"
+    },
+    {
+     "id": "u12",
+     "icon": "📖",
+     "name": "Lire des mots (3)"
+    },
+    {
+     "id": "u13",
+     "icon": "➕",
+     "name": "Autres voyelles courantes"
+    },
+    {
+     "id": "u14",
+     "icon": "⬇️",
+     "name": "Les sous-consonnes"
+    },
+    {
+     "id": "u15",
+     "icon": "🔣",
+     "name": "Voyelles indépendantes"
+    },
+    {
+     "id": "u16",
      "icon": "🔢",
-     "name": "Chiffres"
-    },
-    {
-     "id": "trace",
-     "icon": "✍️",
-     "name": "Écriture : tracer au doigt"
-    },
-    {
-     "id": "ecriture",
-     "icon": "📜",
-     "name": "L'écriture khmère"
+     "name": "Les chiffres khmers"
     }
    ]
   }
