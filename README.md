@@ -1,117 +1,90 @@
-# Les révisions d'Anatole : guide du projet (v1.1.2)
+# Les révisions d'Anatole
 
-Application web de révisions (quiz) installable sur iPhone. Aucun serveur : ce sont des fichiers statiques. Les profils sont enregistrés sur chaque téléphone.
+Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, badges, récompenses et plusieurs profils.
+Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-## 1. Parcours dans l'application
+**Version actuelle : v0.1.7**
 
-```
-Accueil
-├── 🎒 Niveau scolaire
-│   ├── 6e → 📜 Histoire · Premiers États, premières écritures
-│   │         └ Ur et la Mésopotamie · L'Étendard d'Ur · L'Égypte et le pharaon · Gizeh et les pyramides · Les premières écritures · Vocabulaire et repères
-│   └── CM1 → ➗ Mathématiques
-│             └ Nombres et numération · Calcul · Fractions · Nombres décimaux · Grandeurs et mesures · Géométrie · Problèmes
-└── 🌏 Langue
-    └── Langue khmer → ក Alphabet et chiffres  (+ 📊 Tableau de bord)
-              └ Consonnes · Voyelles · Chiffres · Écriture : tracer au doigt · L'écriture khmère
-```
-Dans chaque matière : « Tout mélanger » (10 / 20 / 50 questions) ou une catégorie précise.
+## Contenu
 
-### Tableau de bord (khmer)
-Chaque consonne (légères et lourdes), voyelle et chiffre a un niveau de maîtrise : à découvrir, à revoir, en progrès, bien, maîtrisé. Une case touchée lance un entraînement sur cet élément ; « Réviser mes points faibles » lance un quiz ciblé. Règles : `js/mastery.js` (fonction `masteryLevel`).
+| Section | Cours | Détail |
+|---|---|---|
+| Niveau scolaire | Histoire (6e) | Ur, l'Égypte, les pyramides, les premières écritures, chronologie |
+| Niveau scolaire | Mathématiques (CM1) | Nombres, calcul, fractions, décimaux, grandeurs, géométrie, problèmes |
+| Langues | Anglais | La chambre de Julie, les loisirs, le présent simple, les routines, Thanksgiving |
+| Langues | Khmer | Consonnes, voyelles, chiffres, écriture au doigt |
 
-### Exercices d'écriture (tracé au doigt)
-Catégorie « Écriture : tracer au doigt » : le caractère apparaît en filigrane dans un cadre, l'enfant le trace, puis s'évalue lui-même (« Je l'ai réussi » / « À revoir »). Ces exercices ne sont proposés que dans leur catégorie (jamais dans « Tout mélanger »). Leur résultat alimente le tableau de bord.
+## Fonctionnement
 
-## 2. Structure du projet
+- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre).
+- **S'entraîner** : quiz mélangés ou par catégorie.
+- **Personnages** : 18 personnages à débloquer en gagnant des niveaux (1 niveau = 100 points).
+- **Hors ligne** : le service worker garde une copie de l'appli.
+- **Sauvegarde** : export et import des profils depuis l'écran « Qui joue ? ».
 
-```
-index.html               Squelette des écrans
-manifest.webmanifest     Nom, icônes, mode « application »
-sw.js                    Mode hors ligne + mises à jour automatiques
-css/theme.css            Couleurs, arrondis, polices  ← design
-css/style.css            Mise en page
-js/main.js               Démarrage
-js/config.js             Chargement des données
-js/store.js              Profils, sauvegarde locale, migrations, export/import
-js/engine.js             Comparaison des réponses, tirage des questions, points
-js/mastery.js            Maîtrise par compétence (tableau de bord)
-js/badges.js             Évaluation des badges
-js/audio.js              Sons
-js/ui.js                 Écrans, quiz, tracé, actions
-data/config.json        Sections, niveaux, matières, catégories, points, avatars, récompenses, version
-data/badges.json         Badges et règles
-data/decks/*.json        Questions (une matière peut avoir plusieurs fichiers)
-data/dashboards/*.json   Éléments affichés dans un tableau de bord
-data/ids.lock.json       Registre des identifiants de questions publiés
-assets/                  Image d'accueil et icônes
-tools/validate.py        Contrôle des données avant publication
+## Organisation des fichiers
+
+```text
+index.html
+sw.js
+manifest.webmanifest
+css/
+js/            ui.js, avatars.js, splash.js, ...
+data/
+  config.json        cours, catégories, version
+  avatars.json       personnages et niveaux de déblocage
+  ids.lock.json      identifiants de questions déjà publiés
+  decks/             questions
+  lessons/           leçons à lire
+assets/
+  hero.jpg           image de l'écran de démarrage
+  avatars/           planches de personnages
 ```
 
-## 3. Règles d'or pour ne jamais perdre la progression
-1. Ne jamais changer `storageKey` (`quizHistoire6e`).
-2. Ne jamais supprimer, renommer ni réutiliser un identifiant de question. Pour retirer une question : ajoute son identifiant dans `retired` de `ids.lock.json`.
-3. Publier à la même adresse web.
-4. Changement de structure des profils : incrémenter `SCHEMA` dans `js/store.js` et ajouter une fonction dans `MIGRATIONS`.
-5. Toujours lancer `python tools/validate.py` avant de publier (il bloque si un identifiant a disparu).
+## Mise en ligne
 
-## 4. Recettes
+L'application est publiée avec GitHub Pages :
 
-### Ajouter des questions
-Ajoute à la fin d'un fichier de `data/decks/` (ou crée un nouveau fichier et déclare-le dans `files`). `cat` = catégorie de la matière dans `config.json`.
+- `les-revisions` : version de production.
+- `les-revisions-test` : version de test.
 
-Choix (la **première** valeur de `c` est la bonne réponse, ordre mélangé à l'affichage, 4 choix minimum) :
-```json
-{ "id": "m136", "t": "m", "cat": "calcul", "q": "Combien font 9 × 9 ?", "c": ["81", "72", "99", "18"], "why": "9 × 9 = 81." }
-```
-Saisie (`a` = réponses acceptées, accents obligatoires ; `show` = réponse affichée en cas d'erreur) :
-```json
-{ "id": "q102", "t": "t", "cat": "ecritures", "q": "…", "a": ["hiéroglyphes", "hiéroglyphe"], "show": "hiéroglyphes", "why": "…" }
-```
-Tracé au doigt (`big` = caractère à tracer) :
-```json
-{ "id": "kt058", "t": "w", "cat": "trace", "skill": "ក", "q": "Trace cette consonne : kâ:", "big": "ក", "why": "…" }
-```
-Champs optionnels : `"big": "ក"` (grand caractère sous la question), `"kh": 1` (réponses en police khmère), `"skill": "ក"` ou `["១","០"]` (compétence suivie par le tableau de bord, doit exister dans `data/dashboards/…`).
-Puis : `python tools/validate.py --update-lock`.
+À chaque mise à jour, on remplace uniquement les fichiers concernés. L'adresse publique ne change pas, ce qui préserve les profils enregistrés sur chaque appareil.
 
-### Ajouter une catégorie
-Dans `config.json`, dans `categories` de la matière : `{ "id": "temps", "icon": "⏰", "name": "Heures et durées" }`, puis donner `"cat": "temps"` aux questions concernées.
+Règles à respecter :
 
-### Ajouter une matière
-1. Crée `data/decks/francais.json`.
-2. Dans `config.json` → `decks` : `{ "id": "francais", "level": "cm1", "icon": "📖", "name": "Français", "desc": "…", "files": ["francais.json"], "typedHint": "Écris ta réponse", "categories": [ … ] }`.
+- Ne jamais supprimer un identifiant dans `data/ids.lock.json` : la progression des enfants en dépend.
+- Le paramètre `unlockAll` de `data/config.json` doit rester à `false` pour appliquer les niveaux de déblocage.
 
-### Ajouter un niveau ou une section
-- Niveau : dans `levels` de `config.json`, puis ajouter son identifiant dans la liste `levels` d'une section.
-- Section (nouvelle entrée du menu de départ) : dans `sections`.
+## Historique des versions
 
-### Badges
-`data/badges.json`. Règles : `stat`, `distinct`, `decksPlayed`, `deckComplete`, `mastered` (éléments maîtrisés du tableau de bord : `deck`, `groups`, `gte`). Nouveau type de règle = un `case` dans `js/badges.js`.
+Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
-### Points, récompenses, formats de partie
-`scoring`, `defaultRewards`, `sessions`, `categorySize` dans `config.json`. Les récompenses par défaut ne s'appliquent qu'aux nouveaux profils.
+### v0.1.7 (ex 1.7.0) · 2 décembre 2026
+- Ajout d'un **écran de démarrage** avec l'image d'accueil et une barre de chargement, puis ouverture automatique de l'appli.
+- Ajout de la **troisième planche** de personnages (6 héros) : 18 personnages au total, débloqués du niveau 1 au niveau 31.
+- Nouveau cours d'**Anglais** (section Langues) : 5 unités et 134 questions.
+- Nouvelle numérotation des versions (v0.x).
+- Fichiers : `index.html`, `sw.js`, `js/ui.js`, `data/config.json`, `data/ids.lock.json`, `js/splash.js`, `js/avatars.js`, `data/avatars.json`, `assets/avatars/sheet-1.png` à `sheet-3.png`, `data/decks/anglais.json`, `data/lessons/anglais.json`.
+- À supprimer : `js/avatar.js`.
 
-### Design
-Couleurs et polices : `css/theme.css`. Mise en page : `css/style.css`. Image d'accueil : `assets/hero.jpg`. Icônes : `assets/icons/`.
+### v0.1.6 (ex 1.6.0)
+- **Galerie de personnages** pré-dessinés, à la place des avatars dessinés par code.
+- Planches 3 colonnes × 2 lignes, découpées automatiquement.
+- Niveaux de déblocage dans `data/avatars.json`.
 
-## 5. Publier et mettre à jour
-Hébergement statique (GitHub Pages, Cloudflare Pages, Netlify…). Publier = déposer **le contenu** du dossier à la racine du dépôt (avec ses sous-dossiers).
+### v0.1.5 (ex 1.5.0) · non installée
+- Thèmes d'Histoire et avatars dessinés par code.
+- Rendu des avatars refusé : cette version n'est pas à installer.
 
-À chaque version :
-1. Modifier ce qu'il faut.
-2. Mettre à jour `version` (et `news`) dans `data/config.json`, et la même valeur dans `VERSION` de `sw.js`.
-3. `python tools/validate.py`
-4. Publier.
+### v0.1.4 (ex 1.4.0) · 2 décembre 2026
+- Premier éditeur d'avatars dessinés par code (rendu jugé insatisfaisant).
+- Dernière version en ligne avant la v0.1.6.
 
-## 6. Tester en local
-```
-cd revisions-anatole
-python -m http.server 8080
-```
-Puis http://localhost:8080 (le double-clic sur `index.html` ne fonctionne pas : les modules JavaScript exigent un serveur).
+### v0.1.3 (ex 1.3.1)
+- Cours d'Histoire enrichi.
+- Nouvelle unité **Chronologie** (22 questions).
+- Pour revenir à cette version : restaurer `index.html`, `js/ui.js`, `sw.js` et `data/config.json` depuis le commit correspondant.
 
-## 7. Sauvegarde et limites
-- Profils dans le `localStorage` de chaque appareil : pas de synchronisation. Exporter régulièrement (bouton « Exporter »).
-- Notation du khmer : consonnes et chiffres suivent les pages de l'École khmère de Paris ; les voyelles gardent une notation simple.
-- Les sons (fichiers audio) ne sont pas encore intégrés.
+### v0.1.2 et antérieures (ex 1.1.x à 1.3.0)
+- Mise en place de l'application : profils, quiz, badges, récompenses, parcours par unités, cours d'Histoire, de mathématiques et de khmer.
+- Le détail de ces versions n'est pas retrouvé : à compléter si besoin.
