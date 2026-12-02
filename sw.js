@@ -1,12 +1,12 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '1.6.0';
+const VERSION = '0.1.7';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/theme.css', 'css/style.css',
-  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/ui.js',
+  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js', 'js/ui.js',
   'data/config.json', 'data/badges.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];

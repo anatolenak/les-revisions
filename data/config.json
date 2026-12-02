@@ -1,7 +1,7 @@
 {
- "version": "1.7.0",
+ "version": "0.1.7",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : cours d'anglais (chambre, loisirs, présent simple, routines, Thanksgiving) !",
+ "news": "Nouveau : écran de démarrage, personnages manga et cours d'anglais !",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false

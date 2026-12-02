@@ -1,5 +1,5 @@
 // Écran de démarrage (comme une appli mobile) : image d'accueil + barre de chargement, puis l'appli s'affiche toute seule.
-// Un seul fichier, aucun autre changement de code : il suffit de le charger dans index.html (voir LISEZ-MOI).
+// Chargé par index.html (<script src="js/splash.js"></script> dans le <head>). Aucun autre code à modifier.
 (function () {
   if (window.__splash) return; window.__splash = true;
   var IMAGE = 'assets/hero.jpg';   // l'image avec les 4 personnages et « Les révisions d'Anatole »
