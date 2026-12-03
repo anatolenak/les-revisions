@@ -21,6 +21,7 @@ export const EXTRA = [
   { id: 'x_lessons10', icon: '📚', name: 'Rat de bibliothèque', desc: 'Lire 10 leçons', test: p => lessonsRead(p) >= 10 },
   { id: 'x_chests5', icon: '🪙', name: 'Chasseur de trésors', desc: 'Ouvrir 5 coffres', test: p => chestsAll(p) >= 5 },
   { id: 'x_khmer5', icon: '🇰🇭', name: 'Khmer en herbe', desc: '5 unités de khmer terminées', test: p => chests(p, 'khmer') >= 5 },
+  { id: 'x_khmer20', icon: '🏯', name: 'Khmer confirmé', desc: '20 unités de khmer terminées', test: p => chests(p, 'khmer') >= 20 },
   { id: 'x_hist4', icon: '🏺', name: 'Égyptologue', desc: "4 unités d'histoire terminées", test: p => chests(p, 'hist') >= 4 },
   { id: 'x_quest1', icon: '⚔️', name: 'Premier défi', desc: 'Réussir une quête', test: p => (p.questsDone || 0) >= 1 },
   { id: 'x_quest10', icon: '🗡️', name: 'Chasseur de quêtes', desc: 'Réussir 10 quêtes', test: p => (p.questsDone || 0) >= 10 },
