@@ -1,21 +1,41 @@
 {
- "version": "0.1.25",
+ "version": "0.1.45",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.25",
-  "date": "3 décembre 2026",
+  "version": "0.1.45",
+  "date": "5 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Profil refait : touche le petit crayon en bas à droite de l'avatar pour le modifier.",
-   "Statistiques détaillées : temps de jeu, temps moyen de réponse, réussite, séries…",
-   "Nouvelle fenêtre Paramètres : son, professeur, mode nuit, changer de profil, export et journal des mises à jour.",
-   "Tu peux maintenant discuter avec le professeur."
+   "Ajout des leçons avant les quiz dans le cours Grandeurs.",
+   "Le khmer réapparaît dans le menu des cours."
   ]
  },
  "storageKey": "quizHistoire6e",
  "courseFiles": [
-  "data/khmer/course.json"
+  "data/decks/tous/khmer/01.json",
+  "data/decks/tous/khmer/02.json",
+  "data/decks/tous/khmer/03.json",
+  "data/decks/tous/khmer/04.json",
+  "data/decks/tous/khmer/05.json",
+  "data/decks/tous/khmer/06.json",
+  "data/decks/tous/khmer/07.json",
+  "data/decks/tous/khmer/08.json",
+  "data/decks/tous/khmer/09.json",
+  "data/decks/tous/khmer/10.json",
+  "data/decks/tous/khmer/11.json",
+  "data/decks/tous/khmer/12.json",
+  "data/decks/tous/khmer/13.json",
+  "data/decks/tous/khmer/14.json",
+  "data/decks/tous/khmer/15.json",
+  "data/decks/tous/khmer/16.json",
+  "data/decks/tous/khmer/17.json",
+  "data/decks/tous/khmer/18.json",
+  "data/decks/tous/khmer/19.json",
+  "data/decks/tous/khmer/20.json",
+  "data/decks/tous/khmer/21.json",
+  "data/decks/tous/khmer/22.json",
+  "data/decks/tous/khmer/23.json"
  ],
  "avatarBuilder": {
   "unlockAll": false
@@ -65,7 +85,7 @@
  },
  "path": {
   "lessonSize": 10,
-  "passScore": 0.6,
+  "passScore": 0.8,
   "chestBonus": 30,
   "reviewSize": 10,
   "lessonPoints": 10,
@@ -129,7 +149,7 @@
    "id": "s6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire et anglais",
+   "sub": "Histoire, anglais et mathématiques",
    "levels": [
     "6e"
    ]
@@ -158,7 +178,7 @@
    "id": "6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire et anglais"
+   "sub": "Histoire, anglais et mathématiques"
   },
   {
    "id": "cm1",
@@ -180,6 +200,27 @@
    "icon": "📜",
    "name": "Histoire",
    "desc": "Choisis un thème du programme"
+  },
+  {
+   "id": "anglais",
+   "level": "6e",
+   "icon": "🇬🇧",
+   "name": "Anglais",
+   "desc": "Choisis un thème"
+  },
+  {
+   "id": "maths",
+   "level": "6e",
+   "icon": "➗",
+   "name": "Mathématiques",
+   "desc": "Choisis un thème"
+  },
+  {
+   "id": "maths-cm1",
+   "level": "cm1",
+   "icon": "➗",
+   "name": "Mathématiques",
+   "desc": "Choisis un thème"
   }
  ],
  "decks": [
@@ -192,10 +233,14 @@
    "theme": "Premiers États, premières écritures",
    "desc": "Ur, l'Égypte, les pyramides, les premières écritures et la chronologie",
    "files": [
-    "hist.json",
-    "hist-2.json"
+    "6e/histoire/01.json",
+    "6e/histoire/02.json",
+    "6e/histoire/03.json",
+    "6e/histoire/04.json",
+    "6e/histoire/05.json",
+    "6e/histoire/06.json",
+    "6e/histoire/07.json"
    ],
-   "lessons": "hist.json",
    "decor": "egypte",
    "typedHint": "Écris ta réponse, avec les accents",
    "categories": [
@@ -238,14 +283,19 @@
   },
   {
    "id": "anglais",
+   "subject": "anglais",
    "level": "6e",
    "icon": "🇬🇧",
    "name": "Anglais",
+   "theme": "Anglais 6e",
    "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
    "files": [
-    "anglais.json"
+    "6e/anglais/01.json",
+    "6e/anglais/02.json",
+    "6e/anglais/03.json",
+    "6e/anglais/04.json",
+    "6e/anglais/05.json"
    ],
-   "lessons": "anglais.json",
    "decor": "anglais",
    "typedHint": "Écris ta réponse (en anglais si on te le demande)",
    "categories": [
@@ -277,14 +327,80 @@
    ]
   },
   {
+   "id": "grandeurs",
+   "subject": "maths",
+   "level": "6e",
+   "icon": "📐",
+   "name": "Grandeurs",
+   "theme": "Grandeurs",
+   "desc": "Longueurs, masses, capacités, durées, périmètre et aire",
+   "table": "grandeurs.json",
+   "lessons": "grandeurs.json",
+   "files": [
+    "6e/maths/grandeurs/01.json",
+    "6e/maths/grandeurs/02.json",
+    "6e/maths/grandeurs/03.json",
+    "6e/maths/grandeurs/04.json",
+    "6e/maths/grandeurs/05.json",
+    "6e/maths/grandeurs/06.json",
+    "6e/maths/grandeurs/07.json"
+   ],
+   "decor": "maths",
+   "typedHint": "Écris ta réponse",
+   "categories": [
+    {
+     "id": "longueurs",
+     "icon": "📏",
+     "name": "Longueurs"
+    },
+    {
+     "id": "masses",
+     "icon": "⚖️",
+     "name": "Masses"
+    },
+    {
+     "id": "capacites",
+     "icon": "🥤",
+     "name": "Capacités et volumes"
+    },
+    {
+     "id": "durees",
+     "icon": "⏰",
+     "name": "Durées"
+    },
+    {
+     "id": "perimetre",
+     "icon": "🔲",
+     "name": "Périmètre"
+    },
+    {
+     "id": "aire",
+     "icon": "🟦",
+     "name": "Aire"
+    },
+    {
+     "id": "problemes",
+     "icon": "🧩",
+     "name": "Problèmes type contrôle"
+    }
+   ]
+  },
+  {
    "id": "maths",
+   "subject": "maths-cm1",
    "level": "cm1",
    "icon": "➗",
    "name": "Mathématiques",
+   "theme": "Mathématiques CM1",
    "desc": "Nombres, calcul, fractions, décimaux, grandeurs, géométrie",
    "files": [
-    "maths.json",
-    "maths-2.json"
+    "cm1/maths/01.json",
+    "cm1/maths/02.json",
+    "cm1/maths/03.json",
+    "cm1/maths/04.json",
+    "cm1/maths/05.json",
+    "cm1/maths/06.json",
+    "cm1/maths/07.json"
    ],
    "decor": "maths",
    "typedHint": "Écris ta réponse",
@@ -311,8 +427,8 @@
     },
     {
      "id": "grandeurs",
-     "icon": "📏",
-     "name": "Grandeurs et mesures"
+     "icon": "📐",
+     "name": "Grandeurs"
     },
     {
      "id": "geometrie",
@@ -326,5 +442,8 @@
     }
    ]
   }
- ]
+ ],
+ "layout": {
+  "fixedActions": true
+ }
 }
